@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Cabinet Dentaire Lumière — démonstration de site vitrine à Maârif, Casablanca. Soins, horaires et carte Google Maps.">
+<meta property="og:title" content="Cabinet Dentaire Lumière — Maârif, Casablanca">
+<meta property="og:description" content="Site vitrine de démonstration : soins dentaires, horaires, localisation à Maârif et prise de rendez-vous.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<title>Cabinet Dentaire Lumière — Maârif, Casablanca | DÉMO</title>
+<script>if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim');}</script>
+<style>
+/* Polices auto-hébergées (licence OFL) — aucun appel à Google Fonts, aucune adresse IP transmise à un tiers pour les polices */
+:root{--ink:#14201e;--ink2:#3d4f4b;--mut:#64746f;--teal:#0f766e;--teal-dark:#0b4f4a;--teal-light:#e6f2f0;--terra:#e85d3f;--terra-dark:#c94a30;--bg:#f7f5f0;--card:#fff;--line:#e3ddd2;--sand:#efe9dd;--radius:18px;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+iframe{max-width:100%}
+.demo{position:sticky;top:0;z-index:60;background:#991b1b;color:#fff;text-align:center;padding:9px 14px;font-weight:700;font-size:13.5px;line-height:1.4}
+.demo span{font-weight:500;opacity:.92}
+.topbar{position:sticky;top:37px;z-index:50;background:rgba(247,245,240,.97);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:var(--teal-dark);color:#fff;display:grid;place-items:center;font-family:"Fraunces",serif;font-size:22px;font-weight:700;flex:none}
+.logo b{font-size:19px;line-height:1.1;display:block;letter-spacing:-.02em}
+.logo small{color:var(--mut);font-size:13px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:9px 11px;border-radius:999px;color:var(--ink2)}
+nav a:hover{background:var(--teal-light);color:var(--teal-dark)}
+nav a.cta{background:var(--terra);color:#fff;padding:10px 16px}
+nav a.cta:hover{background:var(--terra-dark);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:stretch}
+.hero-copy{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px 36px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--teal-light);color:var(--teal-dark);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1,h2{font-family:"Fraunces",Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5vw,54px);margin-top:18px}
+.amp{font-family:Georgia,"Times New Roman",serif;font-size:.92em}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{font-size:18px;color:var(--ink2);margin:16px 0 0;max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--terra);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;min-height:50px;border:2px solid var(--terra);cursor:pointer;font-family:inherit;text-align:center}
+.btn:hover{background:var(--terra-dark);border-color:var(--terra-dark)}
+.btn.secondary{background:#fff;color:var(--teal-dark);border-color:var(--teal-dark)}
+.btn.secondary:hover{background:var(--teal-light)}
+.btn.teal{background:var(--teal-dark);border-color:var(--teal-dark)}
+.btn.teal:hover{background:var(--teal)}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.meta-box{border-top:2px solid var(--sand);padding-top:12px}
+.meta-box b{display:block;font-size:15px}
+.meta-box span{color:var(--mut);font-size:14px;line-height:1.45;display:block}
+.hero-side{display:grid;gap:16px}
+.map-card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.map-card iframe{width:100%;height:290px;border:0;display:block}
+.map-foot{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.map-foot b{display:block;line-height:1.3}
+.map-foot span{color:var(--mut);font-size:14px}
+.map-foot .btn{min-height:44px;padding:10px 16px;font-size:15px;white-space:nowrap}
+.info-card{background:var(--teal-dark);color:#fff;border-radius:24px;padding:22px}
+.info-card h3{margin:0 0 10px;font-size:18px}
+.info-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;color:#d9ebe8}
+.info-card li{display:flex;gap:10px}
+.info-card li::before{content:"✓";font-weight:800;color:#7dd3c8;flex:none}
+.strip{margin:26px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.strip div{font-size:15px;color:var(--ink2)}
+section.block{padding:46px 0 6px}
+.sec-head{max-width:720px}
+.sec-head h2{font-size:clamp(28px,3.6vw,38px);margin-top:10px}
+.sec-head p{color:var(--mut);font-size:17px;margin:10px 0 0}
+.kicker{color:var(--teal);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;position:relative}
+.card .icon{width:46px;height:46px;border-radius:12px;background:var(--teal-light);display:grid;place-items:center;margin-bottom:14px;flex:none}
+.card .icon svg{width:24px;height:24px;fill:none;stroke:var(--teal-dark);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 7px;font-size:18px;line-height:1.3}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+.card-cta{margin-top:auto;padding-top:16px;color:var(--teal-dark);font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.card-cta::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.card-cta:hover{text-decoration:underline}
+.card-cta .arr{transition:transform .2s ease}
+.card:hover .card-cta .arr{transform:translateX(3px)}
+.inline-ic{width:17px;height:17px;vertical-align:-3px;margin-right:6px;color:var(--teal)}
+form.flash{border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.22)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel h3{margin:0 0 14px;font-size:20px}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.hours .closed{color:var(--terra-dark)}
+.checklist{margin:0;padding:0;list-style:none;display:grid;gap:13px}
+.checklist li{display:flex;gap:11px;color:var(--ink2);font-size:15.5px}
+.checklist li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--teal-light);color:var(--teal-dark);display:grid;place-items:center;font-weight:800;flex:none;font-size:14px;margin-top:1px}
+.counter{background:var(--ink);color:#fff;border-radius:24px;padding:32px}
+.counter h2{color:#fff;font-size:clamp(26px,3vw,34px)}
+.counter>p{color:#c8d4d1;max-width:760px}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.stat{background:#22312e;border:1px solid #33443f;border-radius:16px;padding:20px}
+.stat b{font-family:"Fraunces",serif;font-size:34px;display:block;line-height:1}
+.stat span{color:#a9bbb6;font-size:14px;display:block;margin-top:8px;line-height:1.45}
+.counter .foot-note{color:#a9bbb6;font-size:14.5px;margin-top:18px}
+.accuse{background:#221210;color:#fff;border-radius:24px;padding:32px;border:1px solid #452a22}
+.accuse h2{color:#fff;font-size:clamp(26px,3vw,34px)}
+.accuse>p{color:#e6cfc8;max-width:780px}
+.example-tag{display:inline-block;background:#991b1b;color:#fff;font-weight:800;font-size:13px;letter-spacing:.03em;padding:8px 14px;border-radius:999px;margin-top:16px;line-height:1.4}
+.accuse-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.accuse-stat{background:#2f1a15;border:1px solid #543227;border-radius:16px;padding:20px}
+.accuse-stat b{font-family:"Fraunces",serif;font-size:38px;display:block;line-height:1;color:#ffb59d}
+.accuse-stat span{color:#d9b8ae;font-size:14px;display:block;margin-top:9px;line-height:1.45}
+.calc{margin-top:16px;background:#fff;color:var(--ink);border-radius:16px;padding:20px 22px;font-size:17px;line-height:1.55}
+.calc b{color:var(--terra-dark)}
+.calc .total{font-family:"Fraunces",serif;font-size:26px;font-weight:700;color:var(--terra-dark)}
+.accuse-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.accuse-box{background:#2f1a15;border:1px solid #543227;border-radius:16px;padding:20px}
+.accuse-box h3{margin:0 0 8px;font-size:17.5px;color:#fff}
+.accuse-box p{margin:0;color:#d9b8ae;font-size:15px}
+.accuse .foot-note{color:#c9a79d;font-size:14.5px;margin-top:18px}
+.eaglo-cta{background:var(--sand);border:1px solid var(--line);border-radius:24px;padding:46px 32px 40px;text-align:center}
+.eaglo-cta h2{font-size:clamp(26px,3.4vw,36px)}
+.eaglo-cta p{color:var(--ink2);max-width:600px;margin:12px auto 0;font-size:16.5px}
+.goo-stage{position:relative;display:inline-block;max-width:100%;margin-top:36px;padding:34px 52px}
+.goo-blobs{position:absolute;inset:0;filter:url(#gooey);z-index:0}
+.goo-blobs i{position:absolute;background:var(--terra);border-radius:50%}
+.goo-blobs .b1{width:66px;height:66px;left:14px;top:50%;margin-top:-33px;animation:gooA 7s ease-in-out infinite alternate}
+.goo-blobs .b2{width:56px;height:56px;right:16px;top:50%;margin-top:-28px;animation:gooB 8s ease-in-out infinite alternate}
+.goo-blobs .b3{width:44px;height:44px;left:50%;margin-left:-22px;top:2px;animation:gooC 6s ease-in-out infinite alternate}
+.goo-blobs .b4{width:38px;height:38px;left:50%;margin-left:-19px;bottom:0;animation:gooD 7.5s ease-in-out infinite alternate}
+@keyframes gooA{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-8px) scale(1.18)}}
+@keyframes gooB{from{transform:translate(0,0) scale(1.12)}to{transform:translate(-28px,10px) scale(.92)}}
+@keyframes gooC{from{transform:translateY(0) scale(1)}to{transform:translateY(20px) scale(1.1)}}
+@keyframes gooD{from{transform:translateY(0) scale(.9)}to{transform:translateY(-18px) scale(1.15)}}
+.goo-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#f4704f,var(--terra) 55%,#d34e30);color:#fff;font-weight:800;font-size:19px;line-height:1.25;text-decoration:none;padding:19px 38px;border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.14),0 9px 0 #a83e27,0 24px 38px rgba(201,74,48,.35);transition:transform .15s ease,box-shadow .15s ease}
+.goo-btn:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.14),0 11px 0 #a83e27,0 28px 44px rgba(201,74,48,.4)}
+.goo-btn:active{transform:translateY(7px);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14),0 2px 0 #a83e27,0 10px 18px rgba(201,74,48,.3)}
+@media (max-width:620px){.eaglo-cta{padding:34px 20px 30px}.goo-stage{padding:30px 26px}.goo-btn{font-size:17px;padding:16px 26px;width:100%}}
+@media (prefers-reduced-motion:reduce){.goo-blobs i{animation:none}.goo-btn{transition:none}}
+@media (max-width:900px){.accuse-grid{grid-template-columns:1fr 1fr}.accuse-cols{grid-template-columns:1fr}}
+@media (max-width:620px){.accuse{padding:22px}.accuse-grid{grid-template-columns:1fr}}
+.location-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;margin-top:22px;align-items:stretch}
+.loc-info{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.loc-info h3{margin:0 0 8px;font-size:21px}
+.loc-info p{color:var(--mut);margin:0 0 16px}
+.loc-rows{display:grid;gap:14px;margin-bottom:22px}
+.loc-row{border-top:1px solid var(--line);padding-top:12px}
+.loc-row b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
+.loc-row span{font-size:16px}
+.loc-frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#e8e2d6;min-height:340px}
+.loc-frame iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.rdv-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;margin-top:22px;align-items:start}
+.contact-panel{background:var(--teal-dark);color:#fff;border-radius:var(--radius);padding:26px}
+.contact-panel h3{margin:0 0 10px;font-size:21px}
+.contact-panel p{color:#d9ebe8;margin:0 0 14px;font-size:15.5px}
+.contact-panel ul{margin:0;padding-left:18px;color:#d9ebe8;display:grid;gap:7px;font-size:15.5px}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:12px}
+form label{font-weight:700;font-size:14.5px;display:grid;gap:6px}
+input,select,textarea{padding:12px 13px;border:1px solid #cbd5d1;border-radius:11px;font-family:inherit;font-size:16px;width:100%;min-height:48px;background:#fff;color:var(--ink)}
+textarea{min-height:auto;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(15,118,110,.25);border-color:var(--teal)}
+.note{background:#fff7e6;border:1px solid #ecd28a;border-radius:12px;padding:13px 16px;color:#5c4300;font-size:14.5px;line-height:1.5}
+.form-privacy{margin:0;font-size:13.5px;color:var(--mut);line-height:1.5}
+.form-feedback{display:none;background:var(--teal-light);border:1px solid var(--teal);border-radius:11px;padding:13px 16px;color:var(--teal-dark);font-weight:600;font-size:15px}
+.form-feedback.visible{display:block}
+.form-error{display:none;background:#fbeae5;border:1px solid #e0a08e;border-radius:11px;padding:13px 16px;color:#a83e27;font-weight:600;font-size:15px;margin:0}
+.form-error.visible{display:block}
+input[aria-invalid="true"]{border-color:var(--terra-dark)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+details+details{margin-top:10px}
+summary{font-weight:700;cursor:pointer;font-size:16.5px;min-height:28px}
+details p{color:var(--mut);margin:10px 0 0}
+.faq{margin-top:34px;max-width:820px}
+footer{margin-top:52px;background:var(--ink);color:#c8d4d1}
+.footer-in{max-width:1120px;margin:0 auto;padding:34px 20px 28px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer b{color:#fff}
+footer a{color:#fff;font-weight:700}
+footer p,footer li{font-size:14.5px;line-height:1.6}
+footer ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.footer-bottom{border-top:1px solid #2b3a37;padding:16px 20px;text-align:center;font-size:13.5px;max-width:1120px;margin:0 auto}
+.mobile-bar{display:none}
+@media (max-width:900px){html{scroll-padding-top:168px}.topbar{top:37px}.hero-grid,.split,.location-grid,.rdv-grid{grid-template-columns:1fr}.grid,.meter{grid-template-columns:1fr 1fr}.footer-in{grid-template-columns:1fr 1fr}}
+@media (hover:hover) and (pointer:fine){.card{transition:box-shadow .25s ease,transform .25s ease}.card:hover{box-shadow:0 10px 30px rgba(20,32,30,.09);transform:translateY(-2px)}}
+@media (max-width:620px){html{scroll-padding-top:176px}.topbar-in{padding:12px 16px}nav a{padding:8px 8px;font-size:14px}nav a.cta{padding:9px 13px}.wrap{padding:0 16px}.hero{padding-top:22px}.hero-copy{padding:26px 22px}.hero-meta{grid-template-columns:1fr}.hero-actions .btn{width:100%}.grid,.meter{grid-template-columns:1fr}.map-card iframe{height:250px}.map-foot .btn{width:100%}.counter,.panel,.loc-info,.contact-panel{padding:22px}.footer-in{grid-template-columns:1fr}body{padding-bottom:74px}.mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;gap:10px}.mobile-bar a{flex:1;box-shadow:0 10px 28px rgba(20,32,30,.28)}}
+@media (max-width:359px){html{scroll-padding-top:216px}.topbar{top:56px}}
+/* ===== Animations — vanilla, fail-open (contenu visible par défaut) ===== */
+:root{--ease-out-quint:cubic-bezier(.22,1,.36,1);--ease-out-expo:cubic-bezier(.16,1,.3,1);--ease-out-back:cubic-bezier(.34,1.56,.64,1)}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--teal),var(--terra));transform:scaleX(0);transform-origin:0 50%}
+html.js-anim [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease-out-quint),transform .85s var(--ease-out-quint);transition-delay:calc(var(--i,0)*80ms)}
+html.js-anim [data-reveal="left"]{transform:translateX(-30px)}
+html.js-anim [data-reveal="right"]{transform:translateX(30px)}
+html.js-anim [data-reveal="zoom"]{transform:scale(.93)}
+html.js-anim [data-reveal].in-view{opacity:1;transform:none}
+.hero-copy{position:relative;overflow:hidden}
+.hero-copy>*:not(.aurora):not(.hero-blob){position:relative;z-index:1}
+.aurora{position:absolute;inset:-25% -10%;z-index:0;pointer-events:none;filter:blur(55px);opacity:.55;background:radial-gradient(38% 42% at 16% 20%,rgba(15,118,110,.32),rgba(15,118,110,0) 70%),radial-gradient(30% 36% at 84% 14%,rgba(232,93,63,.15),rgba(232,93,63,0) 70%),radial-gradient(46% 52% at 55% 90%,rgba(125,211,200,.30),rgba(125,211,200,0) 70%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%);animation:auroraDrift 38s ease-in-out infinite alternate}
+@keyframes auroraDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.07)}}
+.hero-blob{position:absolute;z-index:0;width:320px;height:320px;right:-110px;top:-100px;pointer-events:none;background:linear-gradient(135deg,rgba(15,118,110,.16),rgba(125,211,200,.26));border-radius:58% 42% 55% 45%/52% 55% 45% 48%;animation:blobMorph 12s ease-in-out infinite}
+@keyframes blobMorph{0%,100%{border-radius:58% 42% 55% 45%/52% 55% 45% 48%}33%{border-radius:45% 55% 48% 52%/60% 42% 58% 40%}66%{border-radius:52% 48% 62% 38%/44% 58% 42% 56%}}
+.word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.13em;margin-bottom:-.13em}
+.wi{display:inline-block;transform:translateY(118%);animation:wordUp .9s var(--ease-out-expo) both;animation-delay:calc(120ms + var(--wi,0)*85ms)}
+@keyframes wordUp{to{transform:translateY(0)}}
+.tw::after{content:"";display:inline-block;width:2px;height:1em;background:var(--teal);margin-left:2px;vertical-align:-2px;animation:caretBlink .8s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.eyebrow::before{animation:dotPulse 2.6s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.35)}55%{box-shadow:0 0 0 6px rgba(15,118,110,0)}}
+.logo-mark{animation:logoMorph 9s ease-in-out infinite alternate}
+@keyframes logoMorph{from{border-radius:12px 16px 12px 18px}to{border-radius:18px 12px 18px 11px}}
+.btn{position:relative;overflow:hidden;transition:transform .18s var(--ease-out-back),background-color .2s,border-color .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn:not(.has-goo)::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:translateX(-180%) skewX(-18deg);transition:transform .7s var(--ease-out-quint);pointer-events:none}
+.btn:not(.has-goo):hover::after{transform:translateX(320%) skewX(-18deg)}
+.btn.has-goo:hover{background:var(--terra);border-color:var(--terra)}
+.goo-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0}
+.goo-fill{position:absolute;inset:-6px;filter:url(#gooey)}
+.goo-fill i{position:absolute;bottom:0;width:32%;aspect-ratio:1/1;border-radius:50%;background:var(--terra-dark);transform:translateY(108%);transition:transform .55s var(--ease-out-quint)}
+.goo-fill i:nth-child(1){left:-5%}
+.goo-fill i:nth-child(2){left:23%;transition-delay:.05s}
+.goo-fill i:nth-child(3){left:49%;transition-delay:.1s}
+.goo-fill i:nth-child(4){left:73%;transition-delay:.15s}
+.btn.has-goo:hover .goo-fill i{transform:translateY(22%) scale(1.55)}
+.goo-label{position:relative;z-index:1}
+nav a{position:relative}
+nav a:not(.cta)::after{content:"";position:absolute;left:50%;right:50%;bottom:5px;height:2px;border-radius:2px;background:var(--teal);transition:left .28s var(--ease-out-quint),right .28s var(--ease-out-quint)}
+nav a:not(.cta):hover::after{left:11px;right:11px}
+.card{overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(15,118,110,.12),rgba(15,118,110,0) 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card .icon{transition:transform .35s var(--ease-out-back)}
+.card:hover .icon{transform:scale(1.08) rotate(-4deg)}
+.draw-line{display:block;margin-top:10px;color:var(--teal)}
+.draw-line path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+html.js-anim .draw-line path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease-out-quint) .3s}
+html.js-anim [data-reveal].in-view .draw-line path{stroke-dashoffset:0}
+html.js-anim .checklist li::before{transform:scale(.3);opacity:0;transition:transform .5s var(--ease-out-back),opacity .4s}
+html.js-anim [data-reveal].in-view .checklist li::before{transform:scale(1);opacity:1}
+html.js-anim [data-reveal].in-view .checklist li:nth-child(2)::before{transition-delay:.12s}
+html.js-anim [data-reveal].in-view .checklist li:nth-child(3)::before{transition-delay:.24s}
+html.js-anim [data-reveal].in-view .checklist li:nth-child(4)::before{transition-delay:.36s}
+html.js-anim .hours tr{opacity:0;transform:translateX(-14px);transition:opacity .6s var(--ease-out-quint),transform .6s var(--ease-out-quint)}
+html.js-anim [data-reveal].in-view .hours tr{opacity:1;transform:none}
+html.js-anim [data-reveal].in-view .hours tr:nth-child(2){transition-delay:.15s}
+html.js-anim [data-reveal].in-view .hours tr:nth-child(3){transition-delay:.3s}
+.waves{position:relative;height:54px;margin-top:30px;overflow:hidden;pointer-events:none}
+.waves svg{position:absolute;left:0;top:0;width:200%;height:100%}
+.waves .w1{animation:waveSlide 17s linear infinite}
+.waves .w2{animation:waveSlide 11s linear infinite reverse}
+.waves .w3{animation:waveSlide 26s linear infinite}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{overflow:hidden;margin-top:4px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:19px;color:var(--teal-dark);white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.field{position:relative;display:block}
+.field .fl{position:absolute;left:10px;top:12px;padding:0 5px;font-size:15.5px;font-weight:600;color:var(--mut);pointer-events:none;background:transparent;transition:top .22s var(--ease-out-quint),font-size .22s var(--ease-out-quint),color .22s}
+.field input::placeholder,.field textarea::placeholder{color:transparent;transition:color .25s}
+.field input:focus::placeholder,.field textarea:focus::placeholder{color:#5f7a71}
+.field:focus-within .fl,.field input:not(:placeholder-shown)~.fl,.field textarea:not(:placeholder-shown)~.fl{top:-9px;font-size:12.5px;font-weight:700;color:var(--teal-dark);background:#fff;border-radius:4px}
+.check-draw{width:22px;height:22px;vertical-align:-5px;margin-right:8px;fill:none;stroke:var(--teal-dark);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.check-draw circle,.check-draw path{stroke-dasharray:1;stroke-dashoffset:1}
+.form-feedback.visible .check-draw circle{stroke-dashoffset:0;transition:stroke-dashoffset .6s var(--ease-out-quint)}
+.form-feedback.visible .check-draw path{stroke-dashoffset:0;transition:stroke-dashoffset .45s var(--ease-out-quint) .5s}
+details{transition:border-color .3s}
+details[open]{border-color:var(--teal)}
+details p{animation:faqIn .45s var(--ease-out-quint)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+summary{transition:color .25s}
+summary:hover{color:var(--teal-dark)}
+@keyframes formPop{0%{transform:scale(1)}40%{transform:scale(1.012)}100%{transform:scale(1)}}
+form.flash{animation:formPop .55s var(--ease-out-back)}
+.map-card iframe,.loc-frame iframe{will-change:transform}
+@media (prefers-reduced-motion:reduce){.aurora,.hero-blob,.waves svg,.marquee-track,.eyebrow::before,.logo-mark,.tw::after{animation:none!important}.btn,.card .icon{transition:none!important}}
+@media print{html.js-anim [data-reveal]{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Cabinet Dentaire Lumière","description":"Site vitrine de démonstration — cabinet fictif.","address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"openingHours":"Mo-Sa 09:00-18:00"}</script>
+<link rel="stylesheet" href="assets/fonts.css">
+</head>
+<body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter></defs></svg>
+<div class="demo">DÉMO — Cabinet fictif, aucune donnée réelle.</div>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="#accueil" aria-label="Cabinet Dentaire Lumière — accueil"><span class="logo-mark">L</span><span><b>Cabinet Dentaire Lumière</b><small>Maârif · Casablanca</small></span></a>
+<nav aria-label="Navigation principale"><a href="#soins">Soins</a><a href="#compteur">Le compteur</a><a href="#horaires">Horaires</a><a href="#adresse">Adresse &amp; carte</a><a href="#eaglo">Eaglo Studio</a><a class="cta" href="#rdv">Prendre RDV</a></nav>
+</div></header>
+<main id="accueil"><div class="wrap">
+<div class="hero"><div class="hero-grid">
+<div class="hero-copy" data-reveal="zoom">
+<div class="aurora" aria-hidden="true"></div>
+<div class="hero-blob" aria-hidden="true"></div>
+<span class="eyebrow">Cabinet dentaire · Maârif, Casablanca</span>
+<h1>Un sourire sain, <em>sans attendre.</em></h1>
+<p class="lead">Soins courants, urgences et suivi des enfants, au cœur de Maârif. Chaque soin — et son prix — est expliqué avant de commencer.</p>
+<div class="hero-actions"><a class="btn has-goo" href="#rdv"><span class="goo-clip" aria-hidden="true"><span class="goo-fill"><i></i><i></i><i></i><i></i></span></span><span class="goo-label">Prendre rendez-vous</span></a><a class="btn secondary" href="#adresse">Voir sur Google Maps</a></div>
+<div class="hero-meta">
+<div class="meta-box"><b><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Maârif, Casablanca</b><span>À pied, en tramway ou en voiture.</span></div>
+<div class="meta-box"><b><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Lun – Sam · 9h – 18h</b><span>54 heures d'ouverture par semaine.</span></div>
+</div></div>
+<div class="hero-side">
+<div class="map-card" data-reveal="right">
+<iframe title="Carte Google Maps — quartier Maârif, Casablanca" src="https://www.google.com/maps?q=Ma%C3%A2rif%2C%20Casablanca%2C%20Maroc&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<div class="map-foot"><div><b>Maârif, Casablanca</b><span style="display:block">Carte réelle Google Maps du quartier</span></div><a class="btn teal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ma%C3%A2rif%2C%20Casablanca%2C%20Maroc" target="_blank" rel="noopener">Itinéraire ↗</a></div>
+</div>
+<div class="info-card" data-reveal="right" style="--i:1"><h3>Sur cette page</h3><ul><li>6 soins, en langage simple</li><li>Horaires et carte du quartier</li><li>Demande de rendez-vous en ligne</li></ul></div>
+</div></div>
+<div class="strip" aria-label="Points forts" data-reveal><div><b>Ouvert 6 j/7</b> · 9h – 18h</div><div><b>Devis expliqué</b> avant chaque soin</div><div><b>Enfants bienvenus</b> dès la 1ʳᵉ visite</div><div><b>Radiographie</b> sur place</div></div>
+</div>
+
+<div class="waves" aria-hidden="true">
+<svg class="w1" viewBox="0 0 2880 70" preserveAspectRatio="none"><path d="M0,38 C240,68 480,8 720,38 C960,68 1200,8 1440,38 C1680,68 1920,8 2160,38 C2400,68 2640,8 2880,38 L2880,70 L0,70 Z" fill="#0f766e" opacity=".07"/></svg>
+<svg class="w2" viewBox="0 0 2880 70" preserveAspectRatio="none"><path d="M0,30 C240,4 480,58 720,30 C960,4 1200,58 1440,30 C1680,4 1920,58 2160,30 C2400,4 2640,58 2880,30 L2880,70 L0,70 Z" fill="#0f766e" opacity=".1"/></svg>
+<svg class="w3" viewBox="0 0 2880 70" preserveAspectRatio="none"><path d="M0,44 C240,62 480,22 720,44 C960,62 1200,22 1440,44 C1680,62 1920,22 2160,44 C2400,62 2640,22 2880,44 L2880,70 L0,70 Z" fill="#0f766e" opacity=".13"/></svg>
+</div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Consultation &amp; détartrage&nbsp;&nbsp;•&nbsp;&nbsp;Soins des caries&nbsp;&nbsp;•&nbsp;&nbsp;Urgences dentaires&nbsp;&nbsp;•&nbsp;&nbsp;Dentisterie enfants&nbsp;&nbsp;•&nbsp;&nbsp;Prothèses &amp; esthétique&nbsp;&nbsp;•&nbsp;&nbsp;Radiographie sur place&nbsp;&nbsp;•&nbsp;&nbsp;</span><span>Consultation &amp; détartrage&nbsp;&nbsp;•&nbsp;&nbsp;Soins des caries&nbsp;&nbsp;•&nbsp;&nbsp;Urgences dentaires&nbsp;&nbsp;•&nbsp;&nbsp;Dentisterie enfants&nbsp;&nbsp;•&nbsp;&nbsp;Prothèses &amp; esthétique&nbsp;&nbsp;•&nbsp;&nbsp;Radiographie sur place&nbsp;&nbsp;•&nbsp;&nbsp;</span></div></div>
+
+<section class="block" id="soins">
+<div class="sec-head" data-reveal><div class="kicker">Nos soins</div><h2>Tout ce que le cabinet propose, en mots simples</h2><svg class="draw-line" width="230" height="12" viewBox="0 0 230 12" aria-hidden="true" focusable="false"><path d="M3 9 C 70 3, 165 3, 227 8" pathLength="1"/></svg><p>Ce qui va être fait, pourquoi, et combien ça coûte — avant de commencer.</p></div>
+<div class="grid">
+<article class="card" data-reveal style="--i:0"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div><h3>Consultation &amp; détartrage</h3><p>Bilan complet de vos dents et de vos gencives, nettoyage et conseils d'hygiène adaptés à votre quotidien.</p><a class="card-cta" href="#rdv" data-motif="Consultation / détartrage">Prendre rendez-vous <span class="arr" aria-hidden="true">→</span></a></article>
+<article class="card" data-reveal style="--i:1"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v6"/><path d="M9 11h6"/></svg></div><h3>Soins des caries</h3><p>Traitement des caries et obturations soignées, avec un devis expliqué avant de commencer le soin.</p><a class="card-cta" href="#rdv" data-motif="Soins des caries">Prendre rendez-vous <span class="arr" aria-hidden="true">→</span></a></article>
+<article class="card" data-reveal style="--i:2"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><h3>Urgences dentaires</h3><p>Douleur vive, dent cassée, abcès : contactez le cabinet, on vous oriente vers le créneau le plus proche.</p><a class="card-cta" href="#rdv" data-motif="Douleur / urgence">Prendre rendez-vous <span class="arr" aria-hidden="true">→</span></a></article>
+<article class="card" data-reveal style="--i:3"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg></div><h3>Dentisterie enfants</h3><p>Première visite en douceur, suivi de la croissance dentaire et prévention, sans stress pour l'enfant.</p><a class="card-cta" href="#rdv" data-motif="Enfant">Prendre rendez-vous <span class="arr" aria-hidden="true">→</span></a></article>
+<article class="card" data-reveal style="--i:4"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5a2 2 0 0 0-1.44-1.44L2.37 12.48a.5.5 0 0 1 0-.96l6.13-1.58A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0l1.58 6.13a2 2 0 0 0 1.44 1.44l6.13 1.58a.5.5 0 0 1 0 .96l-6.13 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/></svg></div><h3>Prothèses &amp; esthétique</h3><p>Couronnes, bridges et blanchiment, toujours après un bilan complet et un devis clair, sans surprise.</p><a class="card-cta" href="#rdv" data-motif="Prothèses / esthétique">Prendre rendez-vous <span class="arr" aria-hidden="true">→</span></a></article>
+<article class="card" data-reveal style="--i:5"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div><h3>Radiographie sur place</h3><p>Radiographies réalisées au cabinet pour un diagnostic précis, sans vous envoyer ailleurs.</p><a class="card-cta" href="#rdv" data-motif="Radiographie">Prendre rendez-vous <span class="arr" aria-hidden="true">→</span></a></article>
+</div></section>
+
+<section class="block" id="horaires">
+<div class="sec-head" data-reveal><div class="kicker">Infos pratiques</div><h2>Horaires <span class="amp">&amp;</span> façon de travailler</h2><svg class="draw-line" width="230" height="12" viewBox="0 0 230 12" aria-hidden="true" focusable="false"><path d="M3 9 C 70 3, 165 3, 227 8" pathLength="1"/></svg></div>
+<div class="split">
+<div class="panel" data-reveal="left"><h3><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Horaires d'ouverture</h3>
+<table class="hours"><tr><td>Lundi – Vendredi</td><td>9h00 – 18h00</td></tr><tr><td>Samedi</td><td>9h00 – 18h00</td></tr><tr><td>Dimanche</td><td class="closed">Fermé</td></tr></table>
+<p style="color:var(--mut);font-size:14.5px;margin:14px 0 0">Horaires indicatifs de démonstration.</p></div>
+<div class="panel" data-reveal="right"><h3>Pourquoi venir chez nous</h3><ul class="checklist">
+<li><span><b>On explique avant de soigner.</b> Chaque étape et chaque prix sont annoncés en mots simples.</span></li>
+<li><span><b>Proche de chez vous.</b> En plein Maârif, facile d'accès au quotidien.</span></li>
+<li><span><b>Première visite sans peur.</b> En douceur, pour créer de bonnes habitudes dès le départ.</span></li>
+<li><span><b>Un suivi, pas juste un soin.</b> On vous dit quoi surveiller et quand revenir.</span></li>
+</ul></div></div>
+</section>
+
+<section class="block" id="google"><div class="counter" data-reveal="zoom">
+<div class="kicker" style="color:#7dd3c8">Fiche Google du cabinet</div>
+<h2 style="margin-top:10px">Votre fiche Google, un compteur qui parle</h2>
+<p>La fiche Google affiche le cabinet sur Google et Maps, et compte appels et demandes d'itinéraire. En attendant son activation, voici les chiffres déjà connus du cabinet :</p>
+<div class="meter">
+<div class="stat" data-reveal style="--i:0"><b>6 j / 7</b><span>Jours d'ouverture par semaine, du lundi au samedi</span></div>
+<div class="stat" data-reveal style="--i:1"><b>54 h</b><span>D'ouverture chaque semaine (9h – 18h)</span></div>
+<div class="stat" data-reveal style="--i:2"><b>J+15</b><span>Premier bilan chiffré de la fiche : appels, itinéraires, vues</span></div>
+</div>
+<p class="foot-note">Au bilan J+15, on regarde ensemble les chiffres réels de la fiche : ce que le site rapporte au cabinet, noir sur blanc.</p>
+</div></section>
+
+<section class="block" id="compteur"><div class="accuse" data-reveal="zoom">
+<div class="kicker" style="color:#f0a08c">La méthode Eaglo Studio</div>
+<h2 style="margin-top:10px">Le compteur qui accuse</h2>
+<span class="example-tag">EXEMPLE — chiffres illustratifs, pas les chiffres réels du cabinet</span>
+<p style="margin-top:16px">La fiche Google gratuite compte tout : appels reçus, appels manqués, demandes d'itinéraire. Voici ce qu'elle pourrait révéler pour un dentiste après 15 jours. Et c'est là que ça pique : ce ne sont pas nos chiffres, ce sont les siens.</p>
+<div class="accuse-grid">
+<div class="accuse-stat" data-reveal style="--i:0"><b data-count="23">23</b><span>appels manqués en 15 jours — des patients qui ont trouvé la fiche… et raccroché sans réponse.</span></div>
+<div class="accuse-stat" data-reveal style="--i:1"><b data-count="400" data-suffix=" DH">400 DH</b><span>valeur d'une consultation, dans cet exemple.</span></div>
+<div class="accuse-stat" data-reveal style="--i:2"><b data-count="9200" data-suffix=" DH">9 200 DH</b><span>de consultations parties ailleurs en 15 jours, sans un dirham de publicité.</span></div>
+</div>
+<div class="calc">Le calcul, noir sur blanc : <b>23 appels manqués × 400 DH</b> la consultation = <span class="total" data-count="9200" data-suffix=" DH perdus">9 200 DH perdus</span> en 15 jours — soit <b>≈ 613 DH par jour</b>, et <b>18 400 DH par mois</b> si rien ne change. Sans site ni réponse organisée, la fiche montre l'argent qui s'échappe au lieu de l'encaisser.</div>
+<div class="accuse-cols">
+<div class="accuse-box" data-reveal style="--i:0"><h3>Le concurrent passe devant</h3><p>Sur Google, le cabinet du quartier qui cumule plus d'avis apparaît avant vous quand un patient cherche « dentiste Maârif ». Chaque recherche envoie d'abord les patients chez lui.</p></div>
+<div class="accuse-box" data-reveal style="--i:1"><h3>Le rendez-vous J+15</h3><p>15 jours après l'activation, on revient avec une feuille A4 : appels reçus, appels manqués, demandes d'itinéraire. Les chiffres du cabinet, pas des promesses — c'est lui qui décide ensuite.</p></div>
+</div>
+<p class="foot-note">Chiffres illustratifs : les chiffres réels ne se connaissent qu'une fois la fiche activée et mesurée — d'où le compteur, installé gratuitement avant tout engagement.</p>
+</div></section>
+
+<section class="block" id="adresse">
+<div class="sec-head" data-reveal><div class="kicker">Adresse &amp; accès</div><h2>Nous trouver à Maârif</h2><svg class="draw-line" width="230" height="12" viewBox="0 0 230 12" aria-hidden="true" focusable="false"><path d="M3 9 C 70 3, 165 3, 227 8" pathLength="1"/></svg><p>La vraie carte Google Maps du quartier — celle que vos patients utilisent pour venir.</p></div>
+<div class="location-grid">
+<div class="loc-info" data-reveal="left"><h3><svg class="inline-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Maârif, Casablanca</h3><p>Quartier uniquement : aucune adresse exacte, aucun téléphone ni e-mail inventé pour ce cabinet fictif.</p>
+<div class="loc-rows">
+<div class="loc-row"><b>Quartier</b><span>Maârif, Casablanca — Maroc</span></div>
+<div class="loc-row"><b>Accès</b><span>À pied, en tramway ou en voiture — bouton Itinéraire pour votre trajet.</span></div>
+<div class="loc-row"><b>Horaires</b><span>Lun – Sam, 9h – 18h (indicatifs, à confirmer)</span></div>
+</div>
+<a class="btn teal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ma%C3%A2rif%2C%20Casablanca%2C%20Maroc" target="_blank" rel="noopener" style="margin-top:auto">Ouvrir l'itinéraire dans Google Maps ↗</a>
+<a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Ma%C3%A2rif%2C%20Casablanca%2C%20Maroc" target="_blank" rel="noopener" style="margin-top:10px">Voir le quartier sur Google Maps ↗</a>
+</div>
+<div class="loc-frame" data-reveal="right"><iframe title="Carte Google Maps détaillée — Maârif, Casablanca" src="https://www.google.com/maps?q=Ma%C3%A2rif%2C%20Casablanca%2C%20Maroc&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</div></section>
+
+<section class="block" id="eaglo"><div class="eaglo-cta" data-reveal="zoom">
+<div class="kicker">Envie du même site ?</div>
+<h2 style="margin-top:10px">Ce site est une création Eaglo Studio</h2>
+<p>Fiche Google qui compte les appels, carte, horaires et rendez-vous. Offres et prix sur le site du studio.</p>
+<div class="goo-stage">
+<div class="goo-blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<a class="goo-btn" href="https://eaglo-studio.netlify.app" target="_blank" rel="noopener">Visiter le site Eaglo Studio <span aria-hidden="true">↗</span></a>
+</div>
+</div></section>
+
+<section class="block" id="rdv">
+<div class="sec-head" data-reveal><div class="kicker">Contact</div><h2>Prendre rendez-vous</h2><svg class="draw-line" width="230" height="12" viewBox="0 0 230 12" aria-hidden="true" focusable="false"><path d="M3 9 C 70 3, 165 3, 227 8" pathLength="1"/></svg><p>Dans la version finale, votre demande part directement vers le téléphone ou le WhatsApp du cabinet.</p></div>
+<div class="rdv-grid">
+<div class="contact-panel" data-reveal="left"><h3>Avant de remplir le formulaire</h3><p>Douleur vive ou dent cassée ? Précisez « Urgence » dans le motif : priorité dans la version finale.</p><ul><li>Quartier : Maârif, Casablanca</li><li>Horaires : Lun – Sam, 9h – 18h (indicatifs)</li><li>Itinéraire : via Google Maps, bouton ci-dessus</li></ul><p style="margin-top:16px;font-size:14px;color:#a9d8d2">Téléphone et e-mail du cabinet : ajoutés à la mise en ligne finale.</p></div>
+<div>
+<div class="note" style="margin-bottom:12px"><b>Formulaire de démonstration</b> — vos données ne quittent pas votre navigateur : rien n'est envoyé ni conservé.</div>
+<form id="rdv-form" novalidate data-reveal="right">
+<label class="field"><input type="text" name="nom" placeholder="Ex. : Sara Benali" required autocomplete="name"><span class="fl">Nom complet *</span></label>
+<label class="field"><input type="tel" name="telephone" placeholder="Ex. : 06 XX XX XX XX" autocomplete="tel" inputmode="tel"><span class="fl">Téléphone</span></label>
+<label>Motif de la visite<select name="motif"><option>Consultation / détartrage</option><option>Soins des caries</option><option>Douleur / urgence</option><option>Enfant</option><option>Prothèses / esthétique</option><option>Radiographie</option><option>Autre</option></select></label>
+<label class="field"><textarea rows="3" name="message" placeholder="Décrivez en quelques mots ce qui vous amène…"></textarea><span class="fl">Message (facultatif)</span></label>
+<p class="form-error" id="form-error" role="alert">Merci d'indiquer votre nom pour valider la demande.</p>
+<button class="btn" type="submit" style="width:100%">Envoyer ma demande</button>
+<p class="form-privacy">Démonstration : vos données ne quittent pas votre navigateur, rien n'est envoyé ni conservé. Ce site ne dépose aucun cookie.</p>
+<p class="form-feedback" id="form-feedback" role="status"><svg class="check-draw" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" pathLength="1"/><path d="M8.2 12.4l2.5 2.5 5-5.4" pathLength="1"/></svg>Demande notée — démonstration : rien n'a été envoyé. En version finale, elle arrive directement au cabinet.</p>
+</form></div></div>
+<div class="faq" data-reveal><div class="sec-head"><h2 style="font-size:28px">Questions fréquentes</h2><svg class="draw-line" width="230" height="12" viewBox="0 0 230 12" aria-hidden="true" focusable="false"><path d="M3 9 C 70 3, 165 3, 227 8" pathLength="1"/></svg></div><div style="margin-top:16px">
+<details><summary>La première visite fait-elle mal ?</summary><p>La première visite est un bilan : on regarde, on explique, on fait des radiographies si besoin. Aucun soin important n'est fait sans votre accord et un devis clair.</p></details>
+<details><summary>Vous prenez les enfants à partir de quel âge ?</summary><p>Les enfants sont les bienvenus dès leurs premières dents pour une visite de découverte en douceur, puis un suivi régulier de la croissance dentaire.</p></details>
+<details><summary>Comment venir au cabinet ?</summary><p>Le cabinet de démonstration est situé dans le quartier Maârif à Casablanca. Utilisez la carte Google Maps et le bouton « Itinéraire » ci-dessus pour calculer votre trajet.</p></details>
+<details><summary>Ce site est-il celui d'un vrai cabinet ?</summary><p>Non — démonstration Eaglo Studio, nom fictif : structure, carte Google Maps, horaires et formulaire d'un vrai site de cabinet.</p></details>
+</div></div>
+</section>
+</div></main>
+
+<footer><div class="footer-in">
+<div><b style="font-size:17px">Cabinet Dentaire Lumière</b><p>Site de démonstration (nom fictif) conçu par Eaglo Studio, Casablanca.</p></div>
+<div><b>Navigation</b><ul><li><a href="#soins">Nos soins</a></li><li><a href="#horaires">Horaires</a></li><li><a href="#adresse">Adresse &amp; carte</a></li><li><a href="#eaglo">Eaglo Studio</a></li></ul></div>
+<div><b>Pratique</b><ul><li>Maârif, Casablanca</li><li>Lun – Sam · 9h – 18h (indicatifs)</li><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ma%C3%A2rif%2C%20Casablanca%2C%20Maroc" target="_blank" rel="noopener">Itinéraire Google Maps ↗</a></li></ul></div>
+</div><div class="footer-bottom">Cabinet Dentaire Lumière — DÉMO Eaglo Studio · <a href="https://eaglo-studio.netlify.app" target="_blank" rel="noopener">← Retour au site Eaglo Studio</a><br><span>Confidentialité : formulaire de démonstration — aucune donnée transmise ni conservée, aucun cookie déposé ; polices hébergées localement. Les cartes affichées sont fournies par Google Maps.</span></div></footer>
+
+<div class="mobile-bar" aria-label="Actions rapides"><a class="btn teal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ma%C3%A2rif%2C%20Casablanca%2C%20Maroc" target="_blank" rel="noopener">Itinéraire</a><a class="btn" href="#rdv">Prendre RDV</a></div>
+
+<script>
+var rdvForm = document.getElementById('rdv-form');
+function flashForm() {
+  rdvForm.classList.add('flash');
+  setTimeout(function () { rdvForm.classList.remove('flash'); }, 1800);
+}
+document.querySelectorAll('a[data-motif]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var sel = rdvForm.querySelector('[name="motif"]');
+    if (sel) { sel.value = a.getAttribute('data-motif'); }
+    flashForm();
+  });
+});
+var formError = document.getElementById('form-error');
+var nomInput = rdvForm.querySelector('[name="nom"]');
+nomInput.addEventListener('input', function () {
+  nomInput.removeAttribute('aria-invalid');
+  formError.classList.remove('visible');
+});
+rdvForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var fb = document.getElementById('form-feedback');
+  if (!nomInput.value.trim()) {
+    fb.classList.remove('visible');
+    nomInput.setAttribute('aria-invalid', 'true');
+    formError.classList.add('visible');
+    nomInput.focus();
+    return;
+  }
+  formError.classList.remove('visible');
+  nomInput.removeAttribute('aria-invalid');
+  fb.classList.add('visible');
+  fb.scrollIntoView({block:'nearest', behavior:'smooth'});
+});
+
+/* ===== Moteur d'animations — vanilla, actif seulement si html.js-anim ===== */
+if (document.documentElement.classList.contains('js-anim')) {
+  /* Titre du hero : les mots montent un à un derrière un masque */
+  var h1 = document.querySelector('h1');
+  if (h1) {
+    var wiCount = 0;
+    (function splitWords(el) {
+      Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+        if (node.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) { return; }
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); }
+            else {
+              var w = document.createElement('span'); w.className = 'word';
+              var inner = document.createElement('span'); inner.className = 'wi';
+              inner.textContent = part;
+              inner.style.setProperty('--wi', wiCount++);
+              w.appendChild(inner); frag.appendChild(w);
+            }
+          });
+          el.replaceChild(frag, node);
+        } else if (node.nodeType === 1) { splitWords(node); }
+      });
+    })(h1);
+  }
+  /* Machine à écrire : le vrai texte de l'accroche, tapé une seule fois */
+  var lead = document.querySelector('.lead');
+  if (lead) {
+    var fullText = lead.textContent;
+    lead.setAttribute('aria-label', fullText);
+    var tw = document.createElement('span');
+    tw.className = 'tw'; tw.setAttribute('aria-hidden', 'true');
+    lead.textContent = ''; lead.appendChild(tw);
+    var ci = 0;
+    setTimeout(function typeStep() {
+      ci++;
+      tw.textContent = fullText.slice(0, ci);
+      if (ci < fullText.length) {
+        var ch = fullText.charAt(ci - 1);
+        setTimeout(typeStep, (ch === '.' || ch === ',') ? 240 : 17);
+      } else { lead.textContent = fullText; }
+    }, 650);
+  }
+  /* Reveal au scroll + compteurs animés (easing cubique) */
+  function fmtNum(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function runCounter(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var original = el.textContent;
+    var start = null;
+    function step(ts) {
+      if (!start) { start = ts; }
+      var t = Math.min((ts - start) / 1600, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmtNum(target * eased) + suffix;
+      if (t < 1) { requestAnimationFrame(step); } else { el.textContent = original; }
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) { return; }
+      var el = entry.target;
+      if (el.hasAttribute('data-reveal')) { el.classList.add('in-view'); }
+      if (el.hasAttribute('data-count')) { runCounter(el); }
+      io.unobserve(el);
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px 40% 0px' });
+  document.querySelectorAll('[data-reveal], [data-count]').forEach(function (el) { io.observe(el); });
+  /* Filet de sécurité : tout révéler après 1,5 s, quoi qu'il arrive */
+  setTimeout(function () {
+    document.querySelectorAll('[data-reveal]:not(.in-view)').forEach(function (el) {
+      el.classList.add('in-view'); io.unobserve(el);
+    });
+  }, 1500);
+  /* Tilt 3D (plafonné à 7°) + halo qui suit le pointeur, sur les cartes soins */
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (px * 100) + '%');
+      card.style.setProperty('--my', (py * 100) + '%');
+      if (finePointer && e.pointerType !== 'touch') {
+        card.style.transform = 'perspective(900px) rotateX(' + ((0.5 - py) * 7).toFixed(2) + 'deg) rotateY(' + ((px - 0.5) * 7).toFixed(2) + 'deg)';
+      }
+    });
+    card.addEventListener('pointerenter', function () {
+      if (finePointer) { card.style.transition = 'transform .12s ease-out, box-shadow .25s ease'; }
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.transform = ''; card.style.transition = '';
+    });
+  });
+  /* Barre de progression de lecture + parallaxe léger des cartes Google Maps */
+  var progress = document.getElementById('scroll-progress');
+  var plxFrames = document.querySelectorAll('.map-card iframe, .loc-frame iframe');
+  var scrollTick = false;
+  function onScroll() {
+    if (scrollTick) { return; }
+    scrollTick = true;
+    requestAnimationFrame(function () {
+      scrollTick = false;
+      var st = window.scrollY || document.documentElement.scrollTop;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) { progress.style.transform = 'scaleX(' + (max > 0 ? (st / max) : 0) + ')'; }
+      plxFrames.forEach(function (fr) {
+        var r = fr.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) { return; }
+        var off = (r.top + r.height / 2 - window.innerHeight / 2) * -0.03;
+        off = Math.max(-9, Math.min(9, off));
+        fr.style.transform = 'scale(1.09) translateY(' + off.toFixed(1) + 'px)';
+      });
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+</script>
+</body>
+</html>
